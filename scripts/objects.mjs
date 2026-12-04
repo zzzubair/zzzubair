@@ -1,4 +1,4 @@
-// The six project drawings and the sheet's pull, shared with the flat build.
+// The five project drawings and the sheet's pull, shared with the flat build.
 const SANS = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
 const THEMES = {
   dark: { fg: '#f0f6fc', muted: '#9198a1', border: '#3d444d', canvas: '#0d1117', purple: '#ab7df8' },
@@ -6,16 +6,15 @@ const THEMES = {
 };
 const PROJECTS = {
   clash: { name: 'Clash Lens', href: 'https://clashlens.net', fact: 'Clash of Clans ranked analytics', alt: 'Clash Lens. Every Legend League day in Clash of Clans, tracked live.' },
-  kite: { name: 'Kite', href: 'https://github.com/zzzubair/kite', fact: 'Local memory for AI agents', alt: 'Kite. Memory for AI agents in one plain-text file.' },
   wake: { name: 'Wake', href: 'https://github.com/zzzubair/hermes-wake', fact: 'Agents that message you', alt: 'Wake. Lets an AI agent message you first.' },
   agenda: { name: 'Agenda', href: 'https://github.com/zzzubair/hermes-agenda', fact: 'A todo list for AI agents', alt: 'Agenda. A todo list an AI agent keeps for itself.' },
   nonogram: { name: 'Nonogram', href: 'https://github.com/zzzubair/embedded-nonogram-solver', fact: 'Custom FPGA puzzle solver', alt: 'Nonogram solver. Puzzle solver on a Zybo Z7 FPGA.' },
   airfoil: { name: 'Airfoil', href: 'https://github.com/zzzubair/parallel-airfoil-solver', fact: 'CFD simulation on CUDA', alt: 'Airfoil solver. One CFD solver written three ways.' },
 };
-const W = 846, H = 224;
-// Six equal slots, one per project, so no project looks more important than another.
-const STRIPS = ['clash', 'kite', 'wake', 'agenda', 'nonogram', 'airfoil'].map((key, i) => [key, 141 * i, 141 * (i + 1)]);
-const THINGS = { clash: { x: 70.5, y: 96, r: 25 }, kite: { x: 211.5, y: 86, r: 25 }, wake: { x: 352.5, y: 100, r: 24 }, agenda: { x: 493.5, y: 94, r: 24 }, nonogram: { x: 634.5, y: 102, r: 25 }, airfoil: { x: 775.5, y: 94, r: 24 } };
+const W = 850, H = 224;
+// Five equal slots, one per project, so no project looks more important than another.
+const STRIPS = ['clash', 'wake', 'agenda', 'nonogram', 'airfoil'].map((key, i) => [key, 170 * i, 170 * (i + 1)]);
+const THINGS = { clash: { x: 85, y: 96, r: 25 }, wake: { x: 255, y: 88, r: 24 }, agenda: { x: 425, y: 98, r: 24 }, nonogram: { x: 595, y: 90, r: 25 }, airfoil: { x: 765, y: 96, r: 24 } };
 
 const n = value => +value.toFixed(2);
 const pct = value => +(value * 100).toFixed(3) + '%';
@@ -169,22 +168,6 @@ const OBJECTS = {
 ${swing('drift', v => `translateX(${8 * v}px)`)}.drift{animation:drift 9.6s ${START}s infinite}`,
       sheet: { dur: 9.6, states: [{}, { sx: 8 }, {}, { sx: -8 }, {}], eases: SWING_EASES },
       land: 0.34,
-    };
-  },
-  // A kite on the wind: it floats, leans, and its tail flutters.
-  kite({ fg: ink, canvas: fill, purple: accent }) {
-    const u = 30, kt = [0, -u * 1.1], kr = [u * 0.78, -u * 0.18], kb = [0, u * 1.05], kl = [-u * 0.78, -u * 0.18], km = [0, -u * 0.18];
-    const panel = (a, b, colour) => `<path d="M${km} L${a.map(n)} L${b.map(n)}Z" fill="${colour}"/>`;
-    const tails = [`M0 ${n(kb[1])}c8 8 -8 15 -1 23s9 13 2 21`, `M0 ${n(kb[1])}c-7 8 8 15 1 23s-8 13 -2 21`];
-    const tail = extra => `fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"${extra}`;
-    return {
-      svg: `<g class="kfloat"><g class="ksway"><g transform="rotate(14)"><path class="still" d="${tails[0]}" ${tail('/>')}<path class="motion" d="${tails[0]}" ${tail('>')}${smil('d', { values: [tails[0], tails[1], tails[0]], eases: [SWING, SWING], dur: 1.5, begin: START, loop: true })}</path>
-${panel(kt, kr, fill)}${panel(kr, kb, accent)}${panel(kb, kl, fill)}${panel(kl, kt, accent)}
-<path d="M${kt.map(n)} L${kr.map(n)} L${kb.map(n)} L${kl.map(n)}ZM${kt.map(n)} L${kb.map(n)}M${kl.map(n)} L${kr.map(n)}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></g></g>`,
-      css: `${swing('kfloat', v => `translate(${6 * v}px,${-4 * v}px)`)}.kfloat{animation:kfloat 7.2s ${START}s infinite}
-${swing('ksway', v => `rotate(${4 * v}deg)`)}.ksway{animation:ksway 3.6s ${START}s infinite}`,
-      sheet: { dur: 7.2, states: [{}, { sx: 6, sy: -4 }, {}, { sx: -6, sy: 4 }, {}], eases: SWING_EASES },
-      land: 0.4,
     };
   },
   // A speech bubble. The agent types, then the message lands with a thump.

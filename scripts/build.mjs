@@ -1,11 +1,11 @@
 // Draws the profile README and every picture in it.
 //
-// The README is one big moving picture and a row of six captions under it. The picture
-// first poses as a plain list, tips over into a ruled sheet with the six projects on it,
+// The README is one big moving picture and a row of five captions under it. The picture
+// first poses as a plain list, tips over into a ruled sheet with the five projects on it,
 // the camera visits each one, and then it settles on the whole row and stays there.
 //
-// The picture is cut into six upright slices, one per project, so each project's slice
-// and its caption link to that project. All six slices show the same file, each through
+// The picture is cut into five upright slices, one per project, so each project's slice
+// and its caption link to that project. All five slices show the same file, each through
 // its own window (#svgView), so the browser plays one copy and the slices never drift apart.
 //
 // GitHub shows README images with no scripts, so every picture is drawn here ahead of time,
@@ -30,7 +30,7 @@ for (const theme of Object.keys(THEMES)) {
 
 /** A picture in both themes. */
 const picture = (file, width, alt) => `<picture>${Object.keys(THEMES).map(theme => `<source media="(prefers-color-scheme: ${theme})" srcset="assets/${file(theme)}">`).join('')}<img src="assets/${file('light')}" width="${width}" align="top" alt="${alt.replace(/"/g, '&quot;')}"></picture>`;
-const share = (from, to) => Math.floor((to - from) / W * 10000) / 100 + '%';   // rounded down, so the six always fit on one line
+const share = (from, to) => Math.floor((to - from) / W * 10000) / 100 + '%';   // rounded down, so the five always fit on one line
 const slice = (from, to) => `#svgView(viewBox(${from}%200%20${to - from}%20${H}))`;
 const link = (key, inside) => `<a href="${PROJECTS[key].href}">${inside}</a>`;
 

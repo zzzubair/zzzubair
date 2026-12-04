@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 141 60" width="141" height="60" role="img" aria-label="Kite. Memory for AI agents in one plain-text file.">
-<style>@keyframes shown{0%,64.322%{opacity:0}70.352%,100%{opacity:1}}.shown{animation:shown 9.95s 1 forwards}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<g class="shown" opacity="0"><text x="70.5" y="19" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f0f6fc" text-anchor="middle" class="name">Kite</text><text x="70.5" y="35" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11" font-weight="400" fill="#9198a1" text-anchor="middle">Local memory for AI agents</text><path class="mark" opacity="0" d="M54.5 56.5h32" stroke="#ab7df8" stroke-width="2" stroke-linecap="round"/></g>
-</svg>

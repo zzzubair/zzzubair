@@ -1,6 +1,6 @@
 // The profile README as one live picture.
 //
-// It opens as the flat ruled sheet with six projects on it. But the sheet is a
+// It opens as the flat ruled sheet with five projects on it. But the sheet is a
 // real surface in three dimensions, dented under each project, and the picture
 // is taken by a camera. A moment after it loads the camera dives down, visits
 // each project in turn, and climbs back out. Nobody has to click anything.
@@ -10,7 +10,7 @@
 // along each leg, and they are written into one SVG that plays them back.
 import { SANS, THEMES, PROJECTS, STRIPS, THINGS, OBJECTS, resting, ZONES } from './objects.mjs';
 
-export const W = 846, H = 208, KEYS = STRIPS.map(strip => strip[0]);
+export const W = 850, H = 208, KEYS = STRIPS.map(strip => strip[0]);
 export { THEMES, PROJECTS, STRIPS, SANS };
 const DROP = 10;      // how far the flat sheet sits below the top of the picture
 const NEAR = 40;      // nothing closer to the camera than this is drawn
@@ -49,16 +49,16 @@ const RULES = rulesBy(onSheet);
 
 // ------------------------------------------------------------------ the camera
 // A pose: the point looked at, how far away, how high (90 is straight down), from which side, and the lens.
-const VIEWS = { clash: { side: -54, size: 1.7 }, kite: { side: -50, size: 1.7 }, wake: { side: -48, size: 1.7 }, agenda: { side: 48, size: 1.7 }, nonogram: { side: 50, size: 1.7 }, airfoil: { side: 54, size: 1.7 } };
+const VIEWS = { clash: { side: -54, size: 1.7 }, wake: { side: -48, size: 1.7 }, agenda: { side: 48, size: 1.7 }, nonogram: { side: 50, size: 1.7 }, airfoil: { side: 54, size: 1.7 } };
 // Where the camera stops after the plain page has tipped over: low, square on, with the whole row ahead of it.
-const LOW = { tx: 423, ty: 104, high: 32, side: 0, lens: 550, away: 540, cx: 423, cy: 128 };
+const LOW = { tx: 425, ty: 104, high: 32, side: 0, lens: 550, away: 540, cx: 425, cy: 128 };
 // Where it stops first when there is a year of work to show: lower still, looking at the mountain range behind the projects.
-const RANGE = { tx: 423, ty: -62, high: 15, side: 0, lens: 470, away: 500, cx: 423, cy: 150 };
+const RANGE = { tx: 425, ty: -62, high: 15, side: 0, lens: 470, away: 500, cx: 425, cy: 150 };
 const sideOf = key => VIEWS[key]?.side ?? 0;
 function pose(key) {
   if (key === 'low') return LOW;
   if (key === 'range') return RANGE;
-  if (!key) return { tx: 423, ty: 108, high: 90, side: 0, lens: 4000, away: 4000, cx: 423, cy: 108 + DROP };
+  if (!key) return { tx: 425, ty: 108, high: 90, side: 0, lens: 4000, away: 4000, cx: 425, cy: 108 + DROP };
   const t = THINGS[key], view = VIEWS[key];
   return { tx: t.x, ty: t.y, high: 26, side: view.side, lens: 430, away: 430 / view.size, cx: view.side < 0 ? 205 : 300, cy: 124 };
 }
@@ -116,14 +116,13 @@ function drawRule(cam, rule) {
   return { points: pulled, visible };
 }
 
-// The magnifying glass and the kite are drawn larger than the rest. These bring them down to the same size.
-const SHRINK = { clash: 0.56, kite: 0.8 };
+// The magnifying glass is drawn larger than the rest. This brings it down to the same size.
+const SHRINK = { clash: 0.56 };
 
 // ------------------------------------------------------------------ what to say
 // The best things about each project, taken from its own README. Short enough to read while the camera is there.
 const BEST = {
   clash: ['18,000 players tracked live', '6 TB of game data processed', '4M+ attacks analysed in 3 seasons', '21 GB of fresh data every day'],
-  kite: ['83.4% on LoCoMo, 0 LLM calls to index', '87% on all 500 LongMemEval questions', '50,000 notes in just 52 MB on disk', 'Fully local and private. Free.'],
   wake: ['Your agent messages you first', 'Checks every 5 s, zero network calls', 'Nothing worth saying? 0 messages', '56 tests guard every wake'],
   agenda: ['One todo list, 9 coding agents', '~50 tokens per item that is due', '0 tokens when nothing is due', 'Never more than 300 tokens a turn'],
   nonogram: ['Solves 32×32 puzzles on a Zybo FPGA', 'Line checks in custom 100 MHz hardware', '512 patterns a line, 40 lines a batch', 'Puzzle in over UDP, answer out on HDMI'],
@@ -133,7 +132,6 @@ const BEST = {
 // On a phone the words are drawn much larger, so there each project gets three shorter lines.
 const PHONE = {
   clash: ['18,000 players tracked live', '6 TB of game data processed', '4M+ attacks in 3 seasons'],
-  kite: ['83.4% on LoCoMo', '0 LLM calls to index', 'Local, private and free'],
   wake: ['Your agent messages first', 'Checks every 5 s, offline', 'Nothing to say? 0 messages'],
   agenda: ['1 todo list, 9 coding agents', '~50 tokens per due item', '0 tokens when nothing is due'],
   nonogram: ['32×32 puzzles on an FPGA', 'Custom 100 MHz hardware', '512 patterns a line'],
@@ -262,8 +260,8 @@ function plainPage(c, theme, leg, loop) {
     ...KEYS.map((key, i) => ({ on: 'wide', y: 58 + 28 * i, x: 32, size: 16, weight: 400, dot: [20, -5.5, 2.8], parts: [[name(key), link], [': ' + PROJECTS[key].fact, c.fg]] })),
     // On a phone the picture is small, so there the page says less, in much bigger letters.
     { on: 'narrow', y: 52, size: 46, weight: 600, parts: [["Stuff I've built", c.fg]] },
-    { on: 'narrow', y: 124, size: 34, weight: 400, parts: [[KEYS.slice(0, 4).map(name).join(', ') + ',', link]] },
-    { on: 'narrow', y: 176, size: 34, weight: 400, parts: [[KEYS.slice(4).map(name).join(' and '), link]] },
+    { on: 'narrow', y: 124, size: 34, weight: 400, parts: [[KEYS.slice(0, 3).map(name).join(', ') + ',', link]] },
+    { on: 'narrow', y: 176, size: 34, weight: 400, parts: [[KEYS.slice(3).map(name).join(' and '), link]] },
   ];
   // A line of text lying on the sheet stays a straight, level line while the camera only tips, so each line needs just a place and a size.
   const play = (kind, values) => `<animateTransform attributeName="transform" type="${kind}" begin="${when(leg.at)}" dur="${leg.long}s" values="${values.join(';')}"/>`;
@@ -429,7 +427,7 @@ export function scene({ theme = 'dark', facts = {}, intro = false, year = null, 
   // With the intro, the sheet and the projects are not there at first: they show up as the page tips, and leave again at the end.
   if (intro) world = `<g opacity="0"><animate attributeName="opacity" begin="${when(legs[0].at)}" dur="${one(legs[0].long * 0.5)}s" values="0;1" fill="freeze"/>\n${world}</g>\n${plainPage(c, theme, legs[0], loop)}`;
   // A sliced picture has no size of its own, so each slice takes its shape from the part of the picture it shows.
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${sliced ? '' : ` width="${W}" height="${H}"`} role="img" aria-label="${intro ? 'Stuff I\'ve built. A page of plain text that tips over backward and turns out to be a ruled sheet with six projects standing on it' : 'Six projects resting on one ruled sheet'}: ${KEYS.map(key => PROJECTS[key].name).join(', ')}. The camera flies down and visits each one.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${sliced ? '' : ` width="${W}" height="${H}"`} role="img" aria-label="${intro ? 'Stuff I\'ve built. A page of plain text that tips over backward and turns out to be a ruled sheet with five projects standing on it' : 'Five projects resting on one ruled sheet'}: ${KEYS.map(key => PROJECTS[key].name).join(', ')}. The camera flies down and visits each one.">
 <!-- Not a video and not a GIF. No script runs here either: the camera's whole route is written into this file. -->
 <style>${css}</style>
 <defs>${fade('across', W, 0)}${fade('down', 0, H)}</defs>
